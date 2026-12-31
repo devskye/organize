@@ -9,6 +9,12 @@ Tarefas, hábitos, agenda, financeiro e segundo cérebro. React, TypeScript e Vi
 
 Abre em http://localhost:5210. A API roda junto, na mesma porta. Precisa do Node 22.18 ou mais novo.
 
+## Pastas
+
+- `web/`: as telas. `index.html`, `public/` (imagens) e `src/` (código)
+- `server/`: a API e o banco. As tabelas ficam em `server/prisma/`
+- Na raiz ficam só as configurações, que valem para as duas
+
 ## API (`server/`)
 
 | Rota | O que faz |
@@ -34,12 +40,12 @@ Caminho de um pedido: `routes/` → `middlewares/` → `controllers/` → `servi
 - `repositories/`: as únicas funções que usam o Prisma
 - `schemas/`: formatos do Zod. `auth/`: senha e login aberto. `database/`: conexão. `app.ts` junta tudo
 - Uma tabela para cada coisa (`tasks`, `habits`, `entries`, `cards`...) e uma para as partes (`checklist_items`, `habit_checks`, `event_skips`, `entry_payments`). `list.repository.ts` tem o que é igual em todas; `data.repository.ts` junta tudo
-- Campo novo: `prisma/schema.prisma`, o formato em `schemas/data.schema.ts`, o repository da tabela e `src/types.ts`
-- As tabelas ficam em `prisma/schema.prisma`. Depois de mudar: `npm run db:change -- --name o-que-mudou`. Para ver os dados: `npm run db:view`
+- Campo novo: `server/prisma/schema.prisma`, o formato em `schemas/data.schema.ts`, o repository da tabela e `web/src/types.ts`
+- As tabelas ficam em `server/prisma/schema.prisma`. Depois de mudar: `npm run db:change -- --name o-que-mudou`. Para ver os dados: `npm run db:view`
 - `server/generated/` é criado pelo Prisma: não edite
 - Banco: `.organize-floresta/floresta.db` na pasta do usuário (mude com `ORGANIZE_FLORESTA_DB`). Faça cópia desse arquivo.
 
-## Telas (`src/`)
+## Telas (`web/src/`)
 
 Uma pasta por assunto: `tasks/`, `habits/`, `calendar/`, `notes/`, `finance/`, `home/`, `search/` (busca do topo, também com Ctrl + K) e `login/`. Em cada uma:
 
@@ -67,16 +73,16 @@ O que serve para todas:
 
 Projeto de fã, sem fins comerciais e sem ligação com o Studio Ghibli. Os personagens pertencem ao Studio Ghibli.
 
-- `src/styles/forest.css`: cores do dia e da noite, letras e a paisagem do topo. `src/styles/home.css`: a Início.
-- `src/home/`: `Hero` (paisagem, saudação e relógio), `QuickAdd` (botões de adicionar), `Home` (os quadros) e `rules.ts` (saudação e contagem).
-- `public/art/`: ilustrações originais em SVG, uma de dia e uma de noite: `campo` (Início), `chuva` (login) e uma para cada tela. O Umbu é o guardião: um bicho com manto de musgo e um ipê-amarelo nas costas.
-- O quadro Financeiro da Início (`src/home/MoneyCard.tsx`) usa `arrozal` no fundo e `gotas.svg` para a chuva que cai.
-- `src/components/ToolBar.tsx`: barra acima do topo, igual em todas as telas (busca, claro/escuro e notificações).
-- `src/home/MiniMonth.tsx`: calendário da Início; clicar em um dia abre a Agenda nele.
-- `src/notices/`: o sininho. Os avisos são calculados na hora com tarefas, hábitos, agenda e contas; nada fica guardado.
-- `public/banner/`: topo da Início, `dia-animado.webp` e `noite-animado.webp` (os sem `-animado` são os parados, para quem desliga animações). Imagens enviadas pelo dono, só para uso pessoal.
-- Ícones das telas: `public/icones/`, usados por `src/components/PageIcon.tsx`. São arquivos enviados pelo dono, só para uso pessoal.
+- `web/src/styles/forest.css`: cores do dia e da noite, letras e a paisagem do topo. `web/src/styles/home.css`: a Início.
+- `web/src/home/`: `Hero` (paisagem, saudação e relógio), `QuickAdd` (botões de adicionar), `Home` (os quadros) e `rules.ts` (saudação e contagem).
+- `web/public/art/`: ilustrações originais em SVG, uma de dia e uma de noite: `campo` (Início), `chuva` (login) e uma para cada tela. O Umbu é o guardião: um bicho com manto de musgo e um ipê-amarelo nas costas.
+- O quadro Financeiro da Início (`web/src/home/MoneyCard.tsx`) usa `arrozal` no fundo e `gotas.svg` para a chuva que cai.
+- `web/src/components/ToolBar.tsx`: barra acima do topo, igual em todas as telas (busca, claro/escuro e notificações).
+- `web/src/home/MiniMonth.tsx`: calendário da Início; clicar em um dia abre a Agenda nele.
+- `web/src/notices/`: o sininho. Os avisos são calculados na hora com tarefas, hábitos, agenda e contas; nada fica guardado.
+- `web/public/banner/`: topo da Início, `dia-animado.webp` e `noite-animado.webp` (os sem `-animado` são os parados, para quem desliga animações). Imagens enviadas pelo dono, só para uso pessoal.
+- Ícones das telas: `web/public/icones/`, usados por `web/src/components/PageIcon.tsx`. São arquivos enviados pelo dono, só para uso pessoal.
 - `/api/imagens` e a tabela `images`: guardavam a imagem que a pessoa escolhia para a Início. O botão saiu da tela; o servidor continua pronto, sem uso.
 
 ## Fontes
-Kiwi Maru nos títulos e Zen Maru Gothic nos textos (`src/styles/fonts.css`). Para voltar às antigas, tire a linha desse arquivo em `src/main.tsx`.
+Kiwi Maru nos títulos e Zen Maru Gothic nos textos (`web/src/styles/fonts.css`). Para voltar às antigas, tire a linha desse arquivo em `web/src/main.tsx`.

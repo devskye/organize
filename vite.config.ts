@@ -12,6 +12,8 @@ const api: Plugin = {
 }
 
 export default defineConfig({
+  root: 'web',
+  build: { outDir: '../dist', emptyOutDir: true },
   plugins: [react(), tailwindcss(), api],
   server: { port: 5210, strictPort: true },
 })

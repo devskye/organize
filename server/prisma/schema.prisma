@@ -1,7 +1,7 @@
 // Tabelas do banco. Depois de mudar aqui: npm run db:change -- --name o-que-mudou
 generator client {
   provider            = "prisma-client"
-  output              = "../server/generated/prisma"
+  output              = "../generated/prisma"
   importFileExtension = "ts"
   moduleFormat        = "esm"
 }

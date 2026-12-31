@@ -12,7 +12,7 @@ import { dataRepository } from './repositories/data.repository.ts'
 // banco vazio em uma pasta temporária, criado com as mesmas migrations do app
 const folder = mkdtempSync(join(tmpdir(), 'organize-'))
 const file = join(folder, 'teste.db')
-const migrations = new URL('../prisma/migrations/', import.meta.url)
+const migrations = new URL('./prisma/migrations/', import.meta.url)
 const empty = new DatabaseSync(file)
 for (const name of readdirSync(migrations).filter((n) => !n.includes('.')).sort()) empty.exec(readFileSync(new URL(`${name}/migration.sql`, migrations), 'utf8'))
 empty.close()

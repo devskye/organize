@@ -5,7 +5,7 @@ import { DB_URL } from './server/database/url.ts'
 const url = process.argv.includes('studio') ? DB_URL.replace(/^file:\/?/, 'file:///') : DB_URL
 
 export default defineConfig({
-  schema: 'prisma/schema.prisma',
-  migrations: { path: 'prisma/migrations' },
+  schema: 'server/prisma/schema.prisma',
+  migrations: { path: 'server/prisma/migrations' },
   datasource: { url },
 })

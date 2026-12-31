@@ -15,5 +15,5 @@
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["src", "server", "vite.config.ts", "prisma.config.ts"]
+  "include": ["web/src", "server", "vite.config.ts", "prisma.config.ts"]
 }
