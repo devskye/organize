@@ -117,7 +117,7 @@ body.escuro .hq-fin{
 .fin-top,.fin-body,.hq-fin footer{position:relative;z-index:1}
 .hq-fin header{display:flex;flex-direction:column;gap:2px;align-items:start;grid-column:1;grid-row:1;min-width:0}
 .hq-fin h2{font:600 clamp(20px,5.7cqi,26px)/1.15 var(--serif)}
-.hq-fin .fin-title-icon{font:normal clamp(18px,5cqi,25px)/1 system-ui,sans-serif;flex:none}
+.hq-fin .fin-title-icon{display:block;width:clamp(24px,7cqi,28px);height:clamp(24px,7cqi,28px);object-fit:contain;flex:none}
 .hq-fin header button,.fin-sum button{display:flex;align-items:center;gap:5px;min-height:23px;font-size:clamp(12px,2.9cqi,14px);color:var(--fin-soft)}
 .hq-fin header button:hover,.hq-fin footer button:hover{text-decoration:underline;text-underline-offset:3px}
 .hq-fin header button svg{rotate:-45deg;flex:none}

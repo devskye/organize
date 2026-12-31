@@ -45,7 +45,7 @@ export default function MoneyCard({ onOpen }: { onOpen: () => void }) {
       </div>
       <div className="fin-top">
         <header>
-          <h2><span className="fin-title-icon" aria-hidden="true">💰</span>Financeiro</h2>
+          <h2><img className="fin-title-icon" src="/icones/financeiro.webp" alt="" width={26} height={26} draggable={false} />Financeiro</h2>
           <button onClick={onOpen} aria-label="Abrir o Financeiro">{monthTitle(month)}<Line name="seta" size={15} /></button>
         </header>
         <div className="fin-sum">
