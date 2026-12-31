@@ -57,8 +57,8 @@ export default function MoneyCard({ onOpen }: { onOpen: () => void }) {
       </div>
       <div className="fin-body">
         <div className="fin-totals">
-          <p className="in"><span className="fin-stat-icon"><Line name="broto" size={19} /></span>Entradas<strong>{value(totals?.ins)}</strong></p>
-          <p><span className="fin-stat-icon"><img src="/icones/bolota.webp" alt="" width={20} height={20} /></span>Saídas<strong>{value(totals?.outs)}</strong></p>
+          <p className="in"><span className="fin-stat-icon"><img src="/icones/financeiro-entrada.webp" alt="" width={20} height={20} /></span>Entradas<strong>{value(totals?.ins)}</strong></p>
+          <p><span className="fin-stat-icon"><img src="/icones/financeiro-saida.webp" alt="" width={20} height={20} /></span>Saídas<strong>{value(totals?.outs)}</strong></p>
         </div>
         <div className="fin-bars" role="group" aria-label="Entradas e saídas dos últimos seis meses">
           {months.map(({ month: key, ins, outs }) => (
