@@ -85,5 +85,5 @@ body.clean .nav-item{padding:4px 6px 4px 8px;gap:9px} .ni-txt{white-space:nowrap
 .bell-list small{display:block;font-size:12.5px;color:var(--ink-soft)}
 .bell-list small.late{color:var(--red);font-weight:600}
 
-/* o conteúdo fica no meio, com até 1400px; o menu lateral não muda */
-body.clean .main{width:100%;max-width:1400px;justify-self:center}
+/* o conteúdo fica no meio, com até 1500px; o menu lateral não muda */
+body.clean .main{width:100%;max-width:1500px;justify-self:center}

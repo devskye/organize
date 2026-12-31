@@ -11,7 +11,7 @@ function NextBill({ bill, hidden }: { bill: Due | null; hidden: boolean }) {
   return (
     <>
       <Line name="agenda" size={16} />
-      <span className="fin-bill-text"><b>Próxima conta</b><span title={`${bill.title} · ${nearDay(TODAY, bill.date)}`}>{bill.title} · {nearDay(TODAY, bill.date)}</span></span>
+      <span className="fin-bill-text"><b>Próxima conta:</b><span title={`${bill.title} · ${nearDay(TODAY, bill.date)}`}>{bill.title} · {nearDay(TODAY, bill.date)}</span></span>
       <strong>{hidden ? '••••' : money(bill.amount)}</strong>
     </>
   )
