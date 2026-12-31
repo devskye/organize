@@ -39,10 +39,6 @@ export default function MoneyCard({ onOpen }: { onOpen: () => void }) {
 
   return (
     <section className="hq-fin a-dinheiro" aria-label="Resumo financeiro">
-      <div className="fin-art" aria-hidden="true">
-        <img className="fin-art-day" src="/art/financeiro-guarda-chuva.webp" alt="" width={1024} height={1024} />
-        <img className="fin-art-night" src="/art/financeiro-guarda-chuva-noite.webp" alt="" width={1024} height={1024} />
-      </div>
       <div className="fin-top">
         <header>
           <h2><img className="fin-title-icon" src="/icones/financeiro.webp" alt="" width={26} height={26} draggable={false} />Financeiro</h2>
@@ -53,6 +49,10 @@ export default function MoneyCard({ onOpen }: { onOpen: () => void }) {
             Saldo do mês <Line name={hidden ? 'olhoFechado' : 'olho'} size={19} />
           </button>
           <b aria-live="polite">{value(balance)}</b>
+        </div>
+        <div className="fin-art" aria-hidden="true">
+          <img className="fin-art-day" src="/art/financeiro-guarda-chuva.webp" alt="" width={1024} height={1024} />
+          <img className="fin-art-night" src="/art/financeiro-guarda-chuva-noite.webp" alt="" width={1024} height={1024} />
         </div>
       </div>
       <div className="fin-body">
