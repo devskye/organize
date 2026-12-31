@@ -1,0 +1,30 @@
+/* Componente Scroll: alça fina e arredondada, sem trilho nem setas */
+.scroll{scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.scroll.y{overflow-x:hidden;overflow-y:auto}
+.scroll.x{overflow-x:auto;overflow-y:hidden}
+:where(:has(> .scroll-bar)){position:relative}
+
+/* a área de pegar tem 12px; o que aparece é mais fino */
+.scroll-bar{position:absolute;z-index:3;touch-action:none;user-select:none}
+.scroll-bar[hidden]{display:none}
+.scroll-bar.y{width:12px}
+.scroll-bar.x{height:12px}
+.scroll-bar::after{content:"";position:absolute;border-radius:9px;background:var(--scroll,var(--thumb));transition:transform .15s ease,background-color .15s ease}
+.scroll-bar.y::after{inset:0 3px 0 auto;width:4px;transform-origin:right}
+.scroll-bar.x::after{inset:auto 0 3px;height:4px;transform-origin:bottom}
+@media(hover:hover) and (pointer:fine){
+  .scroll-bar:hover::after{background:var(--ink-faint)}
+  .scroll-bar.y:hover::after{transform:scaleX(1.5)}
+  .scroll-bar.x:hover::after{transform:scaleY(1.5)}
+}
+.scroll-bar:active::after{background:var(--ink-faint)}
+.k-col.today{--scroll:var(--block-line)}
+@media(prefers-reduced-motion:reduce){.scroll-bar::after{transition:none}}
+
+/* onde a barra é a do navegador (campo de texto, lista do select, menu) */
+textarea,.sel-list,.sidebar{scrollbar-width:auto;scrollbar-color:auto}
+:is(textarea,.sel-list,.sidebar)::-webkit-scrollbar{width:10px;height:10px}
+:is(textarea,.sel-list,.sidebar)::-webkit-scrollbar-button{display:none}
+:is(textarea,.sel-list,.sidebar)::-webkit-scrollbar-track{background:none}
+:is(textarea,.sel-list,.sidebar)::-webkit-scrollbar-thumb{background:var(--thumb);border:3px solid transparent;background-clip:padding-box;border-radius:9px}

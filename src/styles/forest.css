@@ -1,0 +1,89 @@
+/* ============================================================
+   TEMA FLORESTA: cores, letras e a paisagem do topo.
+   Vem depois dos outros estilos e troca só as cores deles.
+   ============================================================ */
+body.clean{
+  --bg:#f7f4eb; --bg-2:#f7f4eb; --panel:#eae3d2; --panel-2:#dfd6c1;
+  --ink:#2c2a29; --ink-soft:#50565e; --ink-faint:#565c64;
+  --green-900:#2c2a29; --green-800:#2c2a29; --green-700:#446c43; --green-500:#5b8a5a; --green-check:#446c43;
+  --gold:#e3b448; --gold-dark:#3d633c; --gold-line:#d2c8b1; --red:#a03a25;
+  --lime:#9ac898; --lilac:#f3dc9f; --lilac-ink:#4d3a08;
+  --black:#2c2a29; --fill:#446c43; --on-fill:#f7f4eb; --fill-hover:#4c784b;
+  --block:#454a52; --dark-2:#555b64; --on-block:#f7f4eb; --on-block-soft:#d8d6cf; --block-hover:#626973; --block-line:#7b8189; --block-focus:#e3b448;
+  --hover:#ddd3bd; --thumb:#b5ad9b; --line:#dbd2be; --line-2:#c2b8a1; --slot:#f3dc9f; --folder-1:#454a52;
+  --morning:#914014; --sun:#6a4e00; --moon:#3b5a70; --cat-icon:#446c43;
+  --notch:var(--bg); --serif:"Newsreader",Georgia,serif; --serif-body:"Figtree",system-ui,sans-serif; --mono:"Figtree",system-ui,sans-serif;
+  --art:url(/art/campo-dia.svg); --veil:rgba(247,244,235,.92);
+}
+body.clean.escuro{
+  --bg:#1b2026; --bg-2:#1b2026; --panel:#242b33; --panel-2:#303943;
+  --ink:#efece4; --ink-soft:#9ba3ac; --ink-faint:#9ba3ac;
+  --green-900:#efece4; --green-800:#efece4; --green-700:#efece4; --green-500:#7aa878; --green-check:#efece4;
+  --gold-dark:#8fbd8d; --gold-line:#38424d; --red:#ff9b82;
+  --lilac:#4b4328; --lilac-ink:#f6dc95; --fill:#7aa878; --on-fill:#1b2026; --fill-hover:#91bd8f;
+  --block:#2b343d; --dark-2:#39444f; --block-hover:#475461; --folder-1:#475461;
+  --hover:#38434e; --thumb:#505d6a; --line:#303943; --line-2:#495562; --slot:#4b4328;
+  --morning:#ffab7a; --sun:#ecc45a; --moon:#a9cbe0; --cat-icon:#7aa878;
+  --art:url(/art/campo-noite.svg); --veil:rgba(27,32,38,.88);
+  --gold:#ecc45a;
+  --lime:#7aa878;
+  --block-focus:#ecc45a;
+}
+body.clean .brand-name,.lg-brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:500}
+body.clean .brand-name{font-size:23px}
+.brand-name svg,.lg-brand svg{color:var(--lime)}
+.brand-icon{flex:none;margin:-4px 0;filter:drop-shadow(0 0 1px rgba(255,250,240,.6))}
+.brand-word{display:inline-flex;align-items:baseline} .brand-word em{font-style:normal;color:var(--lime)}
+.brand-word svg{width:.95em;height:1.05em;margin:0 -.16em;align-self:baseline;transform:translateY(.14em)}
+body.clean .sb-user .avatar{background:radial-gradient(circle at 50% 30%,#f7f4eb 0 26%,#5b8a5a 28%)}
+.fc-limao{--fc:#9ac898} .fc-lilas{--fc:#e3b448} .fc-cinza{--fc:#cdd2cf} .fc-amarelo{--fc:#ffe08a} .fc-laranja{--fc:#e39a6c}
+body.clean .folder .papers i{border-color:var(--line-2)}
+
+/* paisagem: o véu claro à esquerda deixa o texto legível */
+.scene{position:relative;background:linear-gradient(90deg,var(--veil),transparent 52%),var(--art) right bottom/cover no-repeat;border-radius:20px}
+body.clean .topbar{min-height:84px;padding:12px 16px 12px 22px;margin-bottom:12px;background-position:0 0,right 72%}
+body.clean .tc-title h1{font:500 27px/1.1 var(--serif);letter-spacing:-.01em}
+body.clean .tc-title p{color:var(--ink)}
+body.clean .t-icon{width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--block);color:var(--on-block);transition:background .15s}
+body.clean .t-icon:hover{background:var(--block-hover)}
+body.clean .top-out{display:none}
+
+.lg-side.scene{background:linear-gradient(180deg,rgba(38,45,50,.55),rgba(38,45,50,.2) 60%),url(/art/chuva-noite.svg) center bottom/cover no-repeat;justify-content:flex-start}
+.lg-side.scene p{order:1;font:italic 400 25px/1.3 var(--serif)}
+.lg-side.scene .lg-day{order:2;margin:0;background:rgba(38,45,50,.78);border-radius:20px;padding:16px 18px 6px}
+.lg-main h1{font-family:var(--serif)!important;font-weight:500!important}
+@media(max-width:820px){body.clean .top-out{display:grid}}
+
+/* cada tela tem a sua cena */
+.at-tarefas{--art:url(/art/tarefas-dia.svg)} body.escuro .at-tarefas{--art:url(/art/tarefas-noite.svg)}
+.at-habitos{--art:url(/art/habitos-dia.svg)} body.escuro .at-habitos{--art:url(/art/habitos-noite.svg)}
+.at-cerebro{--art:url(/art/cerebro-dia.svg)} body.escuro .at-cerebro{--art:url(/art/cerebro-noite.svg)}
+.at-financeiro{--art:url(/art/financeiro-dia.svg)} body.escuro .at-financeiro{--art:url(/art/financeiro-noite.svg)}
+.at-agenda{--art:url(/art/agenda-dia.svg)} body.escuro .at-agenda{--art:url(/art/agenda-noite.svg)}
+body.clean .topbar:not(.own){background-position:0 0,center bottom}
+/* ícones ilustrados, sem fundo */
+.page-icon{flex:none;display:block;object-fit:contain}
+/* no escuro, um contorno claro leve para os desenhos escuros não sumirem */
+.nav-item:not(.active) .page-icon,.hq-fin .page-icon,body.escuro .page-icon{filter:drop-shadow(0 0 1px rgba(255,250,240,.75))}
+body.clean .nav-item{padding:4px 6px 4px 8px;gap:9px} .ni-txt{white-space:nowrap}
+.hq-fin h2{display:flex;align-items:center;gap:9px}
+@media(max-width:820px){.ni-ico .page-icon{width:30px;height:30px}}
+@media(max-width:820px){body.clean .topbar{background-image:linear-gradient(90deg,var(--veil) 48%,transparent 88%),var(--art)} body.clean .topbar:not(.own){background-position:0 0,58% bottom}}
+
+/* barra acima do topo: busca, claro/escuro e notificações */
+.topline{padding-right:3px;position:relative;z-index:6;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:10px;flex-shrink:0}
+.bell{position:relative}
+.bell > .t-icon{position:relative}
+.bell > .t-icon b{position:absolute;top:0;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--gold);color:#2c2a29;font-size:11.5px;font-weight:700;line-height:17px;text-align:center}
+.bell-list{position:absolute;right:0;top:calc(100% + 8px);width:min(330px,calc(100vw - 24px));padding:12px 8px 8px;border-radius:18px;background:var(--panel);border:1px solid var(--line-2);box-shadow:0 14px 34px rgba(20,24,28,.25)}
+.bell-list h2{padding:0 8px 8px;font:500 18px/1.2 var(--serif)}
+.bell-list > p{padding:6px 8px 10px;color:var(--ink-soft);font-size:14px}
+.bell-scroll{max-height:min(380px,60vh)}
+.bell-list button{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left}
+.bell-list button:hover{background:var(--hover)}
+.bell-list span{min-width:0;overflow-wrap:anywhere}
+.bell-list small{display:block;font-size:12.5px;color:var(--ink-soft)}
+.bell-list small.late{color:var(--red);font-weight:600}
+
+/* o conteúdo fica no meio, com até 1400px; o menu lateral não muda */
+body.clean .main{width:100%;max-width:1400px;justify-self:center}

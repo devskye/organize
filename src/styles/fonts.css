@@ -1,0 +1,12 @@
+/* Fontes do tema: Kiwi Maru nos títulos, Zen Maru Gothic nos textos.
+   Para voltar às antigas (Newsreader e Figtree), tire a linha "./styles/fonts.css" do main.tsx. */
+body.clean{--serif:"Kiwi Maru",Georgia,serif;--serif-body:"Zen Maru Gothic",system-ui,sans-serif;--mono:"Zen Maru Gothic",system-ui,sans-serif;--tm-font:"Zen Maru Gothic",system-ui,sans-serif;
+  font-family:var(--serif-body);font-synthesis:none} /* a Kiwi Maru não tem itálico nem negrito: não deixa o navegador inventar */
+body.clean .login{font-family:var(--serif-body)}
+body.clean .hero h1,body.clean .fin-sum > b{letter-spacing:-.02em}
+body.clean .wait,body.clean .cal-task.ghost{font-family:var(--serif-body)}
+body.clean .tm{--tm-font:"Zen Maru Gothic",system-ui,sans-serif}
+/* a Kiwi Maru é mais larga e senta mais baixo na linha */
+body.clean .hero-time time{padding:0 14px 3px}
+.hq-fin header button{white-space:nowrap}
+@media(max-width:620px){body.clean .hq-fin h2{font-size:20px;gap:6px} .hq-fin header{gap:6px}}
