@@ -10,7 +10,7 @@ function NextBill({ bill, hidden }: { bill: Due | null; hidden: boolean }) {
   if (!bill) return <>Nada a pagar neste mês</>
   return (
     <>
-      <Line name="agenda" size={16} />
+      <img className="fin-bill-icon" src="/icones/poeirinha-conta.png" width={16} height={16} alt="" draggable={false} />
       <span className="fin-bill-text"><b>Próxima conta</b><span title={`${bill.title} · ${nearDay(TODAY, bill.date)}`}>{bill.title} · {nearDay(TODAY, bill.date)}</span></span>
       <strong>{hidden ? '••••' : money(bill.amount)}</strong>
     </>
