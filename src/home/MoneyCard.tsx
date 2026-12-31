@@ -50,7 +50,7 @@ export default function MoneyCard({ onOpen }: { onOpen: () => void }) {
           </button>
           <b aria-live="polite">{value(balance)}</b>
         </div>
-        <div className="fin-art" aria-hidden="true"><img src="/art/financeiro-folha.webp" alt="" width={135} height={112} /></div>
+        <div className="fin-art" aria-hidden="true"><img src="/art/financeiro-guarda-chuva.webp" alt="" width={501} height={494} /></div>
       </div>
       <div className="fin-body">
         <div className="fin-totals">
