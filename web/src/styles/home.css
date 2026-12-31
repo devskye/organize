@@ -150,6 +150,7 @@ body.escuro .fin-art .fin-art-night{display:block}
 .fin-sprout::after{right:0;border-radius:70% 0 70% 0;transform:rotate(-22deg)}
 .hq-fin footer{display:flex;align-items:center;gap:6px;flex-shrink:0;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);font-size:clamp(12px,2.9cqi,14px);line-height:1.25;white-space:nowrap;color:var(--fin-soft)}
 .hq-fin footer svg{flex:none}
+.fin-bill-icon{display:block;width:16px;height:16px;object-fit:contain;flex:none}
 .fin-bill-text{display:flex;align-items:baseline;gap:5px;flex:1;min-width:0}
 .fin-bill-text b{font-weight:700;white-space:nowrap;color:var(--fin-ink)}
 .fin-bill-text span{min-width:0;overflow:hidden;text-overflow:ellipsis}
