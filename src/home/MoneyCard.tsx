@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import Line from '../components/Line'
-import PageIcon from '../components/PageIcon'
 import { useHomeFinance } from '../finance/calc'
 import { THIS_MONTH, TODAY, monthShort, monthTitle } from '../shared/dates'
 import { money } from '../shared/money'
@@ -11,8 +10,8 @@ function NextBill({ bill, hidden }: { bill: Due | null; hidden: boolean }) {
   if (!bill) return <>Nada a pagar neste mês</>
   return (
     <>
-      <Line name="agenda" /><b>Próxima conta</b>
-      <span>{bill.title} · {nearDay(TODAY, bill.date)}</span>
+      <Line name="agenda" size={16} />
+      <span className="fin-bill-text"><b>Próxima conta</b><span title={`${bill.title} · ${nearDay(TODAY, bill.date)}`}>{bill.title} · {nearDay(TODAY, bill.date)}</span></span>
       <strong>{hidden ? '••••' : money(bill.amount)}</strong>
     </>
   )
@@ -42,7 +41,7 @@ export default function MoneyCard({ onOpen }: { onOpen: () => void }) {
     <section className="hq-fin a-dinheiro" aria-label="Resumo financeiro">
       <div className="fin-top">
         <header>
-          <h2><PageIcon page="financeiro" size={36} />Financeiro</h2>
+          <h2><span className="fin-title-icon" aria-hidden="true">💰</span>Financeiro</h2>
           <button onClick={onOpen} aria-label="Abrir o Financeiro">{monthTitle(month)}<Line name="seta" size={15} /></button>
         </header>
         <div className="fin-sum">
@@ -51,18 +50,18 @@ export default function MoneyCard({ onOpen }: { onOpen: () => void }) {
           </button>
           <b aria-live="polite">{value(balance)}</b>
         </div>
-        <img className="fin-art" src="/art/chu-totoro-financeiro.webp" alt="" width={680} height={340} />
+        <div className="fin-art" aria-hidden="true"><img src="/art/financeiro-folha.webp" alt="" width={135} height={112} /></div>
       </div>
       <div className="fin-body">
         <div className="fin-totals">
-          <p className="in"><Line name="seta" />Entradas<strong>{value(totals?.ins)}</strong></p>
-          <p><Line name="seta" />Saídas<strong>{value(totals?.outs)}</strong></p>
+          <p className="in"><span className="fin-stat-icon"><Line name="broto" size={19} /></span>Entradas<strong>{value(totals?.ins)}</strong></p>
+          <p><span className="fin-stat-icon"><img src="/icones/bolota.webp" alt="" width={20} height={20} /></span>Saídas<strong>{value(totals?.outs)}</strong></p>
         </div>
         <div className="fin-bars" role="group" aria-label="Entradas e saídas dos últimos seis meses">
           {months.map(({ month: key, ins, outs }) => (
             <button key={key} aria-pressed={key === month} onClick={() => select(key)}
               aria-label={monthTitle(key)} title={hidden ? undefined : `Entradas ${money(ins)}, saídas ${money(outs)}`}>
-              <span>{!hidden && <><i className="in" style={bar(ins)} /><i style={bar(outs)} /></>}</span>
+              <span className="fin-bar-pair" aria-hidden="true">{!hidden && <><i className="fin-bar in" style={bar(ins)}>{ins > 0 && <span className="fin-sprout" />}</i><i className="fin-bar out" style={bar(outs)} /></>}</span>
               {monthShort(key)}
             </button>
           ))}
