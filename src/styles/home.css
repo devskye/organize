@@ -37,6 +37,31 @@ body.escuro .habit-deco .habit-deco-tree{display:block;left:-5px;bottom:-5px;wid
 body.escuro .habit-deco .habit-deco-leaves{display:block;right:-4px;bottom:-3px;width:min(24%,94px);max-height:32%;object-position:right bottom;opacity:.78}
 body.escuro .habit-deco-soot-first{right:16px;bottom:clamp(38px,24%,86px);width:22px}
 body.escuro .habit-deco .habit-deco-soot-second{display:block;right:19%;bottom:6px;width:19px}
+/* Vaga-lumes: pontos quentes de luz, apenas na parte inferior do tema noturno. */
+body.escuro .habit-deco::before,body.escuro .habit-deco::after{
+  content:"";position:absolute;inset:53% 0 0;pointer-events:none;z-index:1;
+  background-repeat:no-repeat;
+}
+body.escuro .habit-deco::before{
+  background-image:
+    radial-gradient(circle at 24% 38%,#fff8c5 0 1.3px,#ebce79a8 2px,#e8bc4940 4px,transparent 10px),
+    radial-gradient(circle at 39% 56%,#fff3be 0 1.1px,#edd17b99 2px,#e8bc4938 4px,transparent 9px),
+    radial-gradient(circle at 12% 80%,#fff8cb 0 1.3px,#edd17ba8 2px,#e8bc4940 5px,transparent 11px),
+    radial-gradient(circle at 81% 65%,#fff6c5 0 1.2px,#eed28a88 2px,#e8bc4938 4px,transparent 9px);
+  animation:habit-fireflies 4.8s ease-in-out infinite alternate;
+}
+body.escuro .habit-deco::after{
+  background-image:
+    radial-gradient(circle at 43% 25%,#fff6c5 0 1.1px,#f1d58699 2px,#e8bc4938 4px,transparent 9px),
+    radial-gradient(circle at 32% 87%,#fff6c5 0 1.3px,#f1d586a8 2px,#e8bc4940 4px,transparent 10px),
+    radial-gradient(circle at 90% 42%,#fff5c1 0 1.2px,#f1d58699 2px,#e8bc4938 4px,transparent 9px),
+    radial-gradient(circle at 75% 88%,#fff6c5 0 1.1px,#f1d58699 2px,#e8bc4938 4px,transparent 9px);
+  animation:habit-fireflies 6.4s ease-in-out -2s infinite alternate;
+}
+@keyframes habit-fireflies{from{opacity:.48}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  body.escuro .habit-deco::before,body.escuro .habit-deco::after{animation:none;opacity:.85}
+}
 /* Quando a lista cresce, os hábitos continuam legíveis e clicáveis. */
 .a-habitos:has(.wk tbody tr:nth-child(4)) .habit-deco{opacity:.36}
 @media(max-width:620px){.habit-deco-sprout{width:min(24%,86px);right:10px;bottom:8px}.habit-deco-soot-first{right:min(26%,98px);bottom:8px}.habit-deco-tree{max-height:45%}}
