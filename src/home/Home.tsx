@@ -80,7 +80,12 @@ export default function Home({ setPage, onTaskDate, onDay }: Props) {
             ))}</tbody>
           </table>
         </Scroll> : <Empty action="Criar hábito" onClick={() => setAdding('habito')}>Plante um hábito e veja a semana dele aqui.</Empty>}
-        <div className="habit-deco" aria-hidden="true" />
+        <div className="habit-deco" aria-hidden="true">
+          <div className="habit-deco-scene">
+            <img className="habit-deco-soot habit-deco-soot-first" src="/icones/poeirinha-conta.png" alt="" draggable={false} />
+            <img className="habit-deco-soot habit-deco-soot-second" src="/icones/poeirinha-conta.png" alt="" draggable={false} />
+          </div>
+        </div>
       </Card>
 
       <Card area="a-mes" icon={<PageIcon page="agenda" size={36} />} title={monthName(month) + (month.slice(0, 4) === THIS_MONTH.slice(0, 4) ? '' : ` ${month.slice(0, 4)}`)} onAll={() => setPage('agenda')}
