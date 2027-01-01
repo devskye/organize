@@ -28,12 +28,15 @@
 .hq-scroll{flex:1;min-height:0;margin-right:-10px;padding-right:12px}
 /* Jardim do card Hábitos: decoração em uma camada atrás dos controles. */
 .habit-deco{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.habit-deco img{position:absolute;display:block;object-fit:contain;user-select:none}
-.habit-deco-sprout{right:14px;bottom:10px;width:clamp(70px,26%,108px);height:auto}
-.habit-deco-soot-first{right:clamp(83px,28%,116px);bottom:12px;width:clamp(24px,7.5%,32px);height:auto}
-.habit-deco .habit-deco-tree,.habit-deco .habit-deco-leaves,.habit-deco .habit-deco-soot-second{display:none}
+/* A arte diurna é a composição da referência, sem redesenhar os detalhes. */
+body:not(.escuro) .habit-deco::before{
+  content:"";position:absolute;right:2.2%;bottom:1.8%;width:min(30%,140px);
+  aspect-ratio:140/96;pointer-events:none;
+  background:url('/art/habitos-card-dia-referencia.webp') center/contain no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 10%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 91%,transparent);
+  mask-composite:intersect;
+}
 /* Composição noturna da referência enviada, preservando proporções e posições. */
-body.escuro .habit-deco img{display:none}
 body.escuro .habit-deco::before,body.escuro .habit-deco::after{
   content:"";position:absolute;left:0;right:0;bottom:0;width:100%;
   aspect-ratio:352/137;max-height:52%;pointer-events:none;
@@ -57,7 +60,6 @@ body.escuro .habit-deco::after{
 @media(prefers-reduced-motion:reduce){body.escuro .habit-deco::after{animation:none;opacity:0}}
 /* Quando a lista cresce, os hábitos continuam legíveis e clicáveis. */
 .a-habitos:has(.wk tbody tr:nth-child(4)) .habit-deco{opacity:.36}
-@media(max-width:620px){.habit-deco-sprout{width:min(24%,86px);right:10px;bottom:8px}.habit-deco-soot-first{right:min(26%,98px);bottom:8px}.habit-deco-tree{max-height:45%}}
 
 .ag-next b{font:600 24px/1.15 var(--serif)}
 .ag-next p{font-size:14px;color:var(--ink-soft);margin:2px 0 8px}
